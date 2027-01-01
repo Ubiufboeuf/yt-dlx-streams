@@ -1,6 +1,8 @@
+import { readManifest } from '../lib/manifest'
 import { asyncSubprocess } from '../lib/subprocess'
 import type { File } from '../types/adapterTypes'
 import type { Fragmenter, FragmentOptions, FragmentResult } from '../types/fragmenterTypes'
+import { readFile } from 'node:fs/promises'
 
 export class MP4BoxAdapter implements Fragmenter {
   private binaryPath: string
@@ -32,5 +34,21 @@ export class MP4BoxAdapter implements Fragmenter {
     }
 
     return { outputManifest }
+  }
+
+  async getFormats (file: string): Promise<string[]> {
+    const xml = await readFile(file, 'utf8')
+    const { mpd } = readManifest(xml)
+    const formats: string[] = []
+
+    for (const set of mpd.Period[0].AdaptationSet ?? []) {
+      for (const representation of set.Representation ?? []) {
+        const id = representation.attributes.id
+        const format = id.split('/')[0]
+        formats.push(format)
+      }
+    }
+
+    return formats
   }
 }

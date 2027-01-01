@@ -11,4 +11,5 @@ export interface FragmentResult {
 
 export interface Fragmenter {
   fragment (files: File[], outputDir: string, options?: FragmentOptions): Promise<FragmentResult>
+  getFormats (file: string): Promise<string[]>
 }

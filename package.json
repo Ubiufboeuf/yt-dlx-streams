@@ -34,5 +34,8 @@
   },
   "files": [
     "dist"
-  ]
+  ],
+  "dependencies": {
+    "fast-xml-parser": "5.12.2"
+  }
 }

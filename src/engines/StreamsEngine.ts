@@ -14,4 +14,8 @@ export class StreamsEngine {
     const result = this.fragmenter.fragment(files, outputDir, options)
     return result
   }
+
+  async getFormats (file: string) {
+    return this.fragmenter.getFormats(file)
+  }
 }
